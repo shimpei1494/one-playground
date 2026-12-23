@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.keystore
+*.jks
+*.mobileprovision
+.DS_Store
