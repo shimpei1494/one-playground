@@ -40,9 +40,8 @@ export default function NewEntry() {
     try {
       await createEntry(photoUri, note.trim())
       One.Haptics.notification('success')
-      // URLを直接開いたときは戻る先がないので、一覧に置き換える。
-      if (router.canGoBack()) router.back()
-      else void router.replace('/')
+      // 一覧が履歴にあれば戻り、URLを直接開いたときは一覧へ進む。
+      void router.navigate('/')
     } catch (error) {
       console.error(error)
       setMessage('保存できませんでした。空き容量を確認してください。')
