@@ -1,0 +1,4 @@
+{
+  "extends": "./.one/types/tsconfig/web.json",
+  "include": ["**/*.web.ts", "**/*.web.tsx", "routes/routes.d.ts"]
+}

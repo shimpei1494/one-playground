@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #000000);
+  --surface: light-dark(#f0f0f3, #1c1c1e);
+  --text: light-dark(#111111, #f5f5f5);
+  --muted: light-dark(#5f5f66, #a5a5ad);
+  --border: light-dark(#8a8a90, #6c6c72);
+  --accent: light-dark(#0a5fcc, #6db1ff);
+  --on-accent: light-dark(#ffffff, #06182e);
+  --danger: light-dark(#c1281b, #ff8379);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+/* one/uiのダイアログはWebでは見た目を持たないので、ここで付ける。iPhoneではOSの表示になる。 */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+}
+
+.dialog-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui;
+}
+
+.dialog-alert {
+  padding: 20px;
+}
