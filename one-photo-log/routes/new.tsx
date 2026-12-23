@@ -6,6 +6,8 @@ import { createEntry } from '../lib/entryStore'
 import { pickPhoto, type PhotoSource } from '../lib/pickPhoto'
 
 const isWeb = process.env.ONE_PLATFORM === 'web'
+// Mac版は文字だけのツールバーのボタンが空白になるので、Webと同じく本文に保存ボタンを置く。
+const hasInlineSave = isWeb || process.env.ONE_PLATFORM === 'macos'
 
 const FAILURES: Record<PhotoSource, string> = {
   camera: 'カメラを使えませんでした。写真から選んでください。',
@@ -53,8 +55,8 @@ export default function NewEntry() {
 
   return (
     <Screen>
-      {!isWeb && (
-        // キーボードが出ていても押せるように、ネイティブでは保存を上のバーに置く。
+      {!hasInlineSave && (
+        // キーボードが出ていても押せるように、スマホでは保存を上のバーに置く。
         <Stack.Toolbar placement="right">
           <Stack.Toolbar.Button disabled={!canSave} onClick={() => void save()}>
             保存
@@ -90,7 +92,7 @@ export default function NewEntry() {
             {message}
           </p>
         )}
-        {isWeb && (
+        {hasInlineSave && (
           <button
             type="button"
             disabled={!canSave}

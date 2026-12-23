@@ -16,6 +16,15 @@ body {
 }
 
 /* one/uiのダイアログはWebでは見た目を持たないので、ここで付ける。iPhoneではOSの表示になる。 */
+/* Mac版はtransformで中央に寄せると見た目と押せる場所がずれるので、flexで寄せる。 */
+.dialog-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .dialog-backdrop {
   position: fixed;
   inset: 0;
@@ -23,10 +32,7 @@ body {
 }
 
 .dialog-popup {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
   width: min(480px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
   overflow-y: auto;

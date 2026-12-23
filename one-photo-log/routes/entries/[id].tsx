@@ -75,7 +75,7 @@ function DeleteButton({ entry }: { entry: Entry }) {
   return (
     <AlertDialog.Root open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialog.Trigger style={dangerButton}>削除</AlertDialog.Trigger>
-      <AlertDialog.Viewport>
+      <AlertDialog.Viewport className="dialog-viewport">
         <AlertDialog.Backdrop className="dialog-backdrop" />
         <AlertDialog.Popup className="dialog-popup dialog-alert">
           <AlertDialog.Title>この記録を削除しますか？</AlertDialog.Title>
