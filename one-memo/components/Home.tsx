@@ -18,10 +18,22 @@ export default function Home() {
   }
 
   return (
-    <main style={{ padding: 24, fontFamily: 'system-ui' }}>
+    <main
+      style={{
+        padding: 24,
+        paddingTop: 'calc(24px + env(safe-area-inset-top, 0px))',
+        paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))',
+        fontFamily: 'system-ui',
+      }}
+    >
       <h1>メモ</h1>
       <div style={{ display: 'flex', gap: 8 }}>
-        <input aria-label="本文" value={text} onChange={(e) => setText(e.currentTarget.value)} />
+        <input
+          aria-label="本文"
+          style={{ flex: 1, minWidth: 0, padding: 8, border: '1px solid #767676', borderRadius: 8 }}
+          value={text}
+          onChange={(e) => setText(e.currentTarget.value)}
+        />
         <button
           type="button"
           onClick={() => {
